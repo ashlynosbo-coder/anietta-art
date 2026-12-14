@@ -51,13 +51,13 @@ Download the folder and double-click `index.html` to preview it in your browser.
 |---|---|
 | Change the hero photo | `EDIT HERE: hero image` |
 | Change the headline | `EDIT HERE: headline` |
-| Add or remove gallery photos | `EDIT HERE: GALLERY ITEMS` |
-| Change the Founder text or CV | `01 — The Founder` |
+| Add or remove gallery photos | `EDIT HERE: GALLERY PHOTOS` |
+| Change the Founder text or facts | `EDIT HERE: short description` / `EDIT HERE: key facts` |
 | Change the artist statement | `EDIT HERE: artist statement` |
-| Publish a blog post | `EDIT HERE: BLOG CARDS` |
-| Change my story / offerings | `EDIT HERE: your personal story` |
-| Change my email | `mailto:` (it appears 2 times) |
-| Change colors or fonts | `COLORS & FONTS` (top of the file) |
+| Publish a blog post | `EDIT HERE: BLOG POSTS` |
+| Change my story / offerings | `EDIT HERE: about me` |
+| Change my email | `anietta.weckauff` (2 links + 1 line of text) |
+| Change colors, fonts or section backgrounds | `COLORS & FONTS` / `SECTION COLORS` (top of the file) |
 
 ### Photo tips
 - Use **JPG**, ideally **1600–2000 px on the long side** and under ~500 KB. [squoosh.app](https://squoosh.app) shrinks photos for free.

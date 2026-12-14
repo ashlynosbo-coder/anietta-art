@@ -18,7 +18,7 @@ This repository is the personal portfolio site of **Anietta Weckauff**, live at 
 | Gallery | `#work` → `.gallery` | Tight CSS-columns masonry, no visible captions; each item is `<figure class="reveal"><img …><figcaption>` (caption shows only in the lightbox) |
 | 1. The Founder | `#founder.bg-founder` | `.split` photo + text; `.facts` list; honors in one `.small` line |
 | 2. The Artist | `#artist.bg-artist` | Centered heading + a `.gallery` of her photography and artwork |
-| 3. The Writer | `#writer.bg-writer` | "Coming soon" line; a commented-out `.posts` template to enable when she publishes |
+| 3. The Writer | `#writer.bg-writer` | Short intro + three small `<article class="post">` cards marked "Coming soon" |
 | 4. The Individual | `#individual.bg-individual` | `.split` text + portrait; offerings in `.facts`; `mailto:` button |
 | Footer | `footer` | `mailto:`, LinkedIn, Instagram |
 | Lightbox | `.lightbox` + script | Includes every `.gallery figure` and every `img.photo` |
@@ -33,9 +33,9 @@ Image-led, minimal words, inspired by gabrielacobar.com. **Color blocking:** eac
 2. **Copy existing patterns.** To add a gallery photo, blog card, CV line or offering, duplicate an existing sibling block and change only its content. Don't invent new class names when an existing one works.
 3. **Images:** lowercase-with-dashes filenames, JPG, at most ~2000px on the long side. Resize or compress anything bigger (e.g. with Pillow, quality ~85). Always write a meaningful `alt`. Gallery images get `loading="lazy"`, the hero image does not.
 4. **Colors and fonts** live in the `:root` CSS variables at the top of `<style>`. Change them there, not inline.
-5. **The email address (currently anietta.weckauff@web.de) appears in two `mailto:` links and once as plain text in the Individual section** (contact block + footer). Update both.
-6. **Blog posts:** to publish the first one, uncomment the `.posts` block in `#writer` and fill in an `<article class="post">`; copy the article for more. If she wants full posts on this site, create `posts/slug.html` reusing the head, header and footer of `index.html`, with relative links back (`../index.html#writer`). Say first that this adds a second file.
-7. **Responsive:** check that the change works at ~390px (phone) and ~1440px (desktop). The breakpoints are 1000px and 760px.
+5. **The email address (currently anietta.weckauff@web.de) appears in two `mailto:` links and once as plain text in the Individual section**. Update all three.
+6. **Blog posts:** to publish one, edit an `<article class="post">` and replace `<span class="soon">Coming soon</span>` with `<a class="soon link" href="…">Read essay →</a>`; copy an article for more. Keep the cards small: the blog should not dominate the page. If she wants full posts on this site, create `posts/slug.html` reusing the head, header and footer of `index.html`, with relative links back (`../index.html#writer`). Say first that this adds a second file.
+7. **Responsive:** check that the change works at ~390px (phone) and ~1440px (desktop). The breakpoints are 900px and 720px.
 8. **Facts:** don't invent biography details, awards, dates or quotes. If text is needed and she hasn't given it, write a clearly-marked placeholder and tell her.
 9. **Accessibility:** keep alt text, keep button `aria-label`s, keep sufficient contrast, keep `prefers-reduced-motion` support.
 

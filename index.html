@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT HERE: the title shown in the browser tab and in search results -->
+<title>Anietta Weckauff — Design, Photography & Responsible AI</title>
+<meta name="description" content="Anietta Weckauff — designer, photographer and M.Sc. AI & Society student (TUM / relAI). Co-founder of #WomenInSTEM. Fashion counseling & personal styling in Munich and Stuttgart.">
+<!-- EDIT HERE: how the site looks when the link is shared (WhatsApp, LinkedIn, etc.) -->
+<link rel="canonical" href="https://anietta.art/">
+<meta property="og:title" content="Anietta Weckauff — Design, Photography & Responsible AI">
+<meta property="og:description" content="Designer, photographer and M.Sc. AI & Society student. Co-founder of #WomenInSTEM.">
+<meta property="og:image" content="https://anietta.art/images/portrait-staircase-bw.jpg">
+<meta property="og:url" content="https://anietta.art/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   COLORS & FONTS — change these few lines to restyle the whole site
+   ========================================================= */
+:root{
+  --ink:#141414;          /* main text */
+  --muted:#6f6b66;        /* secondary text */
+  --paper:#f7f5f1;        /* page background (warm off-white) */
+  --line:#dedad3;         /* thin divider lines */
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Inter', system-ui, -apple-system, sans-serif;
+  --gutter:clamp(20px, 4vw, 56px);
+  --max:1360px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+/* ---------- HEADER ---------- */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,color .4s,border-color .4s;color:#fff;border-bottom:1px solid transparent}
+.site-header.solid{background:rgba(247,245,241,.94);backdrop-filter:blur(8px);color:var(--ink);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.32em}
+.nav-links{display:flex;gap:clamp(18px,3vw,40px);list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:0;color:inherit;cursor:pointer;width:32px;height:32px;position:relative}
+.menu-btn span{position:absolute;left:5px;right:5px;height:1px;background:currentColor;transition:transform .3s,opacity .3s}
+.menu-btn span:nth-child(1){top:11px}.menu-btn span:nth-child(2){top:20px}
+.menu-open .menu-btn span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 30%; /* EDIT HERE: move the crop (2nd value: 0% = top, 100% = bottom) */
+  transform:scale(1.04);animation:heroIn 2.4s ease-out forwards}
+@keyframes heroIn{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.05) 55%,rgba(0,0,0,.55) 100%)}
+.hero-text{position:absolute;left:0;right:0;bottom:clamp(48px,9vh,96px);z-index:2}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6.6vw,96px);line-height:1;letter-spacing:-.01em;max-width:15ch}
+.hero h1 em{font-style:italic}
+.hero p{margin-top:22px;font-size:13px;letter-spacing:.08em;opacity:.9;max-width:60ch}
+.btn{display:inline-block;margin-top:34px;padding:13px 30px;border:1px solid currentColor;font-size:11px;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,color .3s}
+.hero .btn:hover{background:#fff;color:var(--ink)}
+.btn-dark:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- SECTION BASICS ---------- */
+section{padding:clamp(80px,12vw,160px) 0}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:36px;height:1px;background:currentColor}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,72px);line-height:1.02;margin:18px 0 0;letter-spacing:-.01em}
+h2 em{font-style:italic}
+h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2}
+.lead{font-family:var(--serif);font-size:clamp(20px,1.8vw,25px);line-height:1.5;font-weight:300}
+.muted{color:var(--muted)}
+
+/* ---------- GALLERY (masonry) ---------- */
+.gallery-section{padding-top:clamp(56px,7vw,96px)}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:clamp(28px,4vw,48px);gap:24px;flex-wrap:wrap}
+.gallery{columns:3;column-gap:14px}
+.gallery figure{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;cursor:zoom-in;background:#e9e6e0}
+.gallery img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.gallery figure:hover img{transform:scale(1.035)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;color:#fff;font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.gallery figure:hover figcaption{opacity:1;transform:none}
+
+/* ---------- FOUNDER ---------- */
+.split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,110px);align-items:start}
+.split.reverse{grid-template-columns:6fr 5fr}
+.split .photo{position:sticky;top:96px}
+.split .photo figcaption{margin-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.body-copy p+p{margin-top:1.1em}
+.spotlight{margin:44px 0;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spotlight .tag{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.spotlight h3{margin:10px 0 14px;font-size:34px}
+.timeline{list-style:none;margin:26px 0 8px;border-left:1px solid var(--line);padding-left:22px}
+.timeline li{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:8px 0;position:relative}
+.timeline li::before{content:"";position:absolute;left:-26px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.timeline .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.timeline strong{font-weight:500}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.pill{font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:6px 12px;border-radius:40px}
+.link-arrow{display:inline-block;margin-top:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
+.link-arrow:hover{color:var(--muted)}
+.cv{list-style:none;margin-top:8px}
+.cv li{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cv .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.cv strong{font-weight:500}
+.cv-title{margin-top:44px;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+
+/* ---------- ARTIST ---------- */
+.artist{background:#ecE9e3}
+.artist-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.feature{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:end}
+.feature-img{cursor:zoom-in;overflow:hidden;position:relative}
+.feature-img img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.feature-img:hover img{transform:scale(1.02)}
+.feature-img figcaption{margin-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.feature-text{padding-bottom:40px;max-width:40ch}
+.feature-text .tag{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.feature-text h3{font-size:clamp(30px,3vw,42px);margin:10px 0 14px}
+
+/* ---------- WRITER ---------- */
+.writer-head{max-width:760px;margin-bottom:clamp(48px,6vw,80px)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.post{border-top:1px solid var(--ink);padding-top:22px;display:flex;flex-direction:column;min-height:300px}
+.post .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.post h3{margin:22px 0 14px;font-size:30px}
+.post p{color:var(--muted);flex:1}
+.post .soon{margin-top:24px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.post a.soon{border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:3px}
+
+/* ---------- INDIVIDUAL ---------- */
+.individual{border-top:1px solid var(--line)}
+.offer{margin-top:44px;display:grid;gap:0}
+.offer-item{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.offer-item:last-child{border-bottom:1px solid var(--line)}
+.offer-item .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--muted);line-height:1.2}
+.offer-item h3{font-size:24px;margin-bottom:6px}
+.contact{margin-top:clamp(80px,10vw,140px);text-align:center;padding:clamp(56px,7vw,96px) var(--gutter);background:var(--ink);color:var(--paper)}
+.contact h2{margin:16px auto 0;max-width:16ch}
+.contact .eyebrow{justify-content:center;color:#a9a49c}
+.contact .eyebrow::after{content:"";width:36px;height:1px;background:currentColor}
+.contact .mail{display:inline-block;margin-top:30px;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,34px);border-bottom:1px solid rgba(247,245,241,.4);padding-bottom:4px}
+.contact .mail:hover{border-color:var(--paper)}
+.socials{margin-top:30px;display:flex;justify-content:center;gap:28px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c9c4bb}
+.socials a:hover{color:var(--paper)}
+
+/* ---------- FOOTER ---------- */
+footer{padding:34px 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:10px}
+footer nav a:hover{color:var(--muted)}
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(18,18,18,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:88vw;max-height:84vh;width:auto;object-fit:contain}
+.lb-cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#bbb;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.lb-btn{position:absolute;background:none;border:0;color:#fff;cursor:pointer;font-family:var(--sans);font-weight:300;opacity:.7;transition:opacity .2s;padding:16px}
+.lb-btn:hover{opacity:1}
+.lb-close{top:14px;right:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%);font-size:34px}
+.lb-prev{left:10px}.lb-next{right:10px}
+
+/* ---------- REVEAL ON SCROLL ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .gallery{columns:2}
+  .split,.split.reverse,.artist-head,.feature{grid-template-columns:1fr}
+  .feature-text{padding-bottom:0}
+  .split .photo{position:static;max-width:520px}
+  .split.reverse .photo{order:-1}
+  .posts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .nav-links{position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;background:var(--paper);color:var(--ink);padding:8px var(--gutter) 24px;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+  .nav-links li{border-bottom:1px solid var(--line)}
+  .nav-links a{display:block;padding:16px 0}
+  .menu-open .nav-links{opacity:1;transform:none;pointer-events:auto}
+  .menu-open .site-header{background:var(--paper);color:var(--ink)}
+  .gallery{columns:2;column-gap:8px}.gallery figure{margin-bottom:8px}
+  .gallery figcaption{opacity:1;transform:none;font-size:9px;padding:24px 10px 10px}
+  .posts{grid-template-columns:1fr}
+  .post{min-height:0}
+  .timeline li{grid-template-columns:1fr;gap:0}
+  .cv li{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     HOW TO EDIT THIS SITE (no coding needed)
+     • Photos live in the "images" folder next to this file.
+       To swap a photo: put the new file in "images", then change the
+       filename after src="images/..." wherever you see "EDIT HERE".
+     • Every block you might want to change has an "EDIT HERE" note.
+     • To remove a whole section, delete everything from its
+       "SECTION START" comment to its "SECTION END" comment
+       (and remove its link in the menu).
+     • Your email appears 2 times: in the Contact block and in the footer.
+       Search this file for "mailto:" to find both.
+
+     PAGE MAP (top to bottom)          id used by the menu
+       Header / menu                    #top
+       Hero                             (no id)
+       Gallery                          #work
+       1. The Founder                   #founder
+       2. The Artist                    #artist
+       3. The Writer (blog)             #writer
+       4. The Individual + Contact      #individual, #contact
+       Footer
+       Lightbox + scripts               (no need to edit)
+     ===================================================================== -->
+
+
+<!-- ===================== HEADER / MENU ===================== -->
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo">ANIETTA WECKAUFF</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <!-- EDIT HERE: menu links. Each href="#..." must match a section id below -->
+    <ul class="nav-links">
+      <li><a href="#founder">The Founder</a></li>
+      <li><a href="#artist">The Artist</a></li>
+      <li><a href="#writer">The Writer</a></li>
+      <li><a href="#individual">The Individual</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<!-- ===================== HERO — SECTION START ===================== -->
+<section class="hero" style="padding:0">
+  <!-- EDIT HERE: hero image. A wide (landscape) photo works best here. -->
+  <img src="images/portrait-staircase-bw.jpg" alt="Anietta Weckauff seated on a sunlit staircase, black and white">
+  <div class="hero-text">
+    <div class="wrap">
+      <!-- EDIT HERE: headline and subheadline -->
+      <h1>Design, Photography <em>&amp;</em> Responsible&nbsp;AI</h1>
+      <p>Munich &amp; Stuttgart — M.Sc. AI &amp; Society (TUM / relAI) · Co-founder, #WomenInSTEM</p>
+      <a href="#work" class="btn">Explore Work</a>
+    </div>
+  </div>
+</section>
+<!-- ===================== HERO — SECTION END ===================== -->
+
+
+<!-- ===================== GALLERY — SECTION START ===================== -->
+<section class="gallery-section" id="work">
+  <div class="wrap">
+    <div class="gallery-head reveal">
+      <div>
+        <div class="eyebrow">Selected Work</div>
+        <h2>Image <em>&amp;</em> Index</h2>
+      </div>
+      <p class="muted" style="max-width:38ch">Photography, styling, editorial collaborations and moments from #WomenInSTEM.</p>
+    </div>
+
+    <!-- EDIT HERE: GALLERY ITEMS
+         To ADD a photo: copy one whole <figure>...</figure> block, paste it
+         where you want it, then change the filename, the alt text (a short
+         description for screen readers) and the caption.
+         To REMOVE a photo: delete its <figure>...</figure> block. -->
+    <div class="gallery">
+
+      <figure class="reveal">
+        <img src="images/portrait-velvet-collar.jpg" alt="Portrait in a grey velvet collar piece with silver jewellery" loading="lazy">
+        <figcaption>Editorial — Studio</figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="images/portrait-denim-beret.jpg" alt="Portrait in a denim jacket and grey wool beret" loading="lazy">
+        <figcaption>Portrait — Denim &amp; Wool</figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="images/editorial-duo-station.jpg" alt="Two models in tailored jackets with lace details in a train station" loading="lazy">
+        <figcaption>Editorial — Station</figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="images/editorial-velvet-full-look.jpg" alt="Full look in grey velvet: hood, harness and wide trousers" loading="lazy">
+        <figcaption>Look — Grey Velvet</figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="images/editorial-parking-deck.jpg" alt="Editorial shot in a parking deck with crochet hand warmers and boots" loading="lazy">
+        <figcaption>Editorial — Concrete</figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="images/portrait-staircase-bw.jpg" alt="Black and white portrait on a staircase in a white dress" loading="lazy">
+        <figcaption>Portrait — Stairwell</figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="images/artwork-sketchbook-portrait.jpg" alt="Coloured-pencil portrait in a sketchbook" loading="lazy">
+        <figcaption>Artwork — Sketchbook</figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="images/landscape-dune-house.jpg" alt="Red-roofed house behind grassy sand dunes" loading="lazy">
+        <figcaption>Photography — Dune House</figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="images/still-life-apple-tart.jpg" alt="Slice of apple tart with cream and apples" loading="lazy">
+        <figcaption>Photography — Still Life</figcaption>
+      </figure>
+
+      <!-- EDIT HERE: example slot for a #WomenInSTEM event photo — remove the
+           <!- - and - -> around it and set the filename to use it.
+      <figure class="reveal">
+        <img src="images/womeninstem-event.jpg" alt="#WomenInSTEM event" loading="lazy">
+        <figcaption>#WomenInSTEM — Pub Quiz</figcaption>
+      </figure>
+      -->
+
+    </div>
+  </div>
+</section>
+<!-- ===================== GALLERY — SECTION END ===================== -->
+
+
+<!-- ===================== 1. THE FOUNDER — SECTION START ===================== -->
+<section id="founder">
+  <div class="wrap split">
+
+    <figure class="photo reveal">
+      <!-- EDIT HERE: Founder photo (a #WomenInSTEM event photo would also fit well here) -->
+      <img src="images/portrait-denim-beret.jpg" alt="Anietta Weckauff, portrait">
+      <figcaption>Munich &amp; Stuttgart</figcaption>
+    </figure>
+
+    <div class="body-copy reveal">
+      <div class="eyebrow">01 — The Founder</div>
+      <h2>Building rooms where women in STEM <em>find each other.</em></h2>
+
+      <div class="spotlight">
+        <div class="tag">Co-founder · since 2024</div>
+        <h3>#WomenInSTEM</h3>
+        <!-- EDIT HERE: #WomenInSTEM description -->
+        <p>A student-led initiative at the University of Stuttgart that Anietta co-founded with Marina Jähnert Giannitrapani. It grew out of their project in the university's School for Talents program. The goal is simple: a place where female STEM students feel they belong, meet role models and lift each other up. What began as a student project is now an official Transfer- und Gründerunternehmung (TGU) under TTI GmbH.</p>
+
+        <!-- EDIT HERE: event timeline. Copy a <li>...</li> to add a new event (newest at the bottom). -->
+        <ul class="timeline">
+          <li><span class="k">Apr 2025</span><span><strong>Networking Evening</strong>: around 45 students meet role models from IBM, Bosch and Zeiss.</span></li>
+          <li><span class="k">Oct 2025</span><span><strong>Hidden Figures, Movie Night &amp; Panel</strong>, with UniqUS: around 100 guests.</span></li>
+          <li><span class="k">Apr 2026</span><span><strong>#WomenInSTEM Festival</strong>: a full day of keynotes, panels, workshops and a career fair, with more than 100 women in STEM.</span></li>
+          <li><span class="k">Dec 2026</span><span><strong>#WomenInSTEM Pub Quiz</strong>: team rounds, book prizes, new friends.</span></li>
+        </ul>
+
+        <div class="pill-row">
+          <span class="pill">School for Talents</span>
+          <span class="pill">Stuttgarter Change Labs</span>
+          <span class="pill">EnBW</span>
+          <span class="pill">European STEM Collaborations</span>
+        </div>
+        <a class="link-arrow" href="https://www.women-in-stem.de" target="_blank" rel="noopener">women-in-stem.de ↗</a>
+      </div>
+
+      <!-- EDIT HERE: experience list. Copy a <li>...</li> to add a line. -->
+      <p class="cv-title">Academic &amp; Research</p>
+      <ul class="cv">
+        <li><span class="k">M.Sc.</span><span><strong>AI and Society</strong>, Technical University of Munich (TUM)</span></li>
+        <li><span class="k">Fellowship</span><span>Fellow, <strong>relAI — Konrad Zuse School of Excellence in Reliable AI</strong></span></li>
+        <li><span class="k">B.Sc.</span><span><strong>Computer Science</strong>, University of Stuttgart</span></li>
+        <li><span class="k">Research</span><span>Student Research Assistant, independent research group <strong>Ethics of Generative AI</strong>, University of Stuttgart</span></li>
+      </ul>
+
+      <p class="cv-title">Leadership &amp; Community</p>
+      <ul class="cv">
+        <li><span class="k">Founder</span><span>Co-founder, <strong>#WomenInSTEM</strong>, University of Stuttgart</span></li>
+        <li><span class="k">Organizing</span><span>Co-organizer, <strong>Qiskit Fall Fest</strong> (with IBM Quantum)</span></li>
+        <li><span class="k">Volunteering</span><span>Social Media Volunteer, <strong>IT-Heldinnen</strong> (Gesellschaft für Informatik)</span></li>
+      </ul>
+
+      <!-- EDIT HERE: honors list -->
+      <p class="cv-title">Honors, Scholarships &amp; Programs</p>
+      <ul class="cv">
+        <li><span class="k">Scholarship</span><span>EnBW Female Talent Pitch Stipendium</span></li>
+        <li><span class="k">Scholarship</span><span>Bechtle Stiftung — Female Upgreat</span></li>
+        <li><span class="k">Scholarship</span><span>Deutschlandstipendium (3×)</span></li>
+        <li><span class="k">Scholarship</span><span>Baden-Württemberg Stipendium — University of Toronto</span></li>
+        <li><span class="k">Program</span><span>KPMG TechXXellence, a program for women in STEM</span></li>
+        <li><span class="k">Program</span><span>School for Talents, annual program, University of Stuttgart</span></li>
+        <li><span class="k">Program</span><span>EXIST Women — associate participant</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+<!-- ===================== THE FOUNDER — SECTION END ===================== -->
+
+
+<!-- ===================== 2. THE ARTIST — SECTION START ===================== -->
+<section id="artist" class="artist">
+  <div class="wrap">
+    <div class="artist-head reveal">
+      <div>
+        <div class="eyebrow">02 — The Artist</div>
+        <h2>Photography, drawing <em>&amp; composition</em></h2>
+      </div>
+      <!-- EDIT HERE: artist statement -->
+      <p class="lead">I work where visual storytelling meets design thinking. Whether I'm photographing a quiet breakfast table, a stretch of coastline or a face in my sketchbook, I start from the same question I learned to ask in <em>Innovation in Practice</em>: what is this image for, and who is it speaking to? The answer is usually found in composition: light, texture and the quiet tension between them.</p>
+    </div>
+
+    <!-- EDIT HERE: FEATURED ARTWORK (one large piece with a short note beside it) -->
+    <div class="feature reveal">
+      <figure class="feature-img">
+        <img src="images/artwork-sketchbook-portrait.jpg" alt="Coloured-pencil portrait in a sketchbook, surrounded by handwritten questions">
+        <figcaption>Sketchbook — Coloured pencil &amp; ink</figcaption>
+      </figure>
+      <div class="feature-text">
+        <p class="tag">Featured work</p>
+        <h3>Questions, drawn</h3>
+        <!-- EDIT HERE: text about the featured artwork -->
+        <p class="muted">A portrait in coloured pencil, framed by a wall of handwritten questions. Some are big, some small, all of them worth asking.</p>
+      </div>
+    </div>
+
+    <!-- EDIT HERE: PHOTOGRAPHY GRID
+         Same as the main gallery: copy a <figure>...</figure> block to add a
+         photo, delete one to remove it. -->
+    <p class="cv-title reveal" style="margin:clamp(56px,7vw,96px) 0 28px">Photography</p>
+    <div class="gallery">
+      <figure class="reveal">
+        <img src="images/landscape-dune-house.jpg" alt="Red-roofed house behind grassy sand dunes" loading="lazy">
+        <figcaption>Coast — Dune House</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="images/still-life-apple-tart.jpg" alt="Slice of apple tart with cream, apples and a gold lantern" loading="lazy">
+        <figcaption>Still Life — Apple Tart</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="images/portrait-golden-retriever.jpg" alt="Golden retriever standing among pale rocks" loading="lazy">
+        <figcaption>Portrait — Golden</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="images/interior-record-player.jpg" alt="White suitcase record player next to a pilea plant" loading="lazy">
+        <figcaption>Interior — Vinyl</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="images/still-life-breakfast-jar.jpg" alt="Layered breakfast jar with apricots and coconut on a woven mat" loading="lazy">
+        <figcaption>Still Life — Morning Jar</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="images/landscape-coastal-path.jpg" alt="Red brick path winding through dunes toward the sea" loading="lazy">
+        <figcaption>Coast — The Path Down</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="images/still-life-berry-muffins.jpg" alt="Berry muffins with strawberries on a pink plate" loading="lazy">
+        <figcaption>Still Life — Berries</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<!-- ===================== THE ARTIST — SECTION END ===================== -->
+
+
+<!-- ===================== 3. THE WRITER — SECTION START ===================== -->
+<section id="writer">
+  <div class="wrap">
+    <div class="writer-head reveal">
+      <div class="eyebrow">03 — The Writer</div>
+      <h2>Essays <em>&amp;</em> Notes — <em>Coming Soon</em></h2>
+      <!-- EDIT HERE: intro text for the blog section -->
+      <p class="lead" style="margin-top:24px">Reflections on AI and society, community building and the stories in between. I first wrote for <em>USUS</em>, the University of Stuttgart student blog — this is where the next chapter will live.</p>
+    </div>
+
+    <!-- EDIT HERE: BLOG CARDS
+         Each card is one <article class="post">...</article> block.
+         To publish a post: change the date, topic, title and text, and
+         replace <span class="soon">Coming soon</span> with
+         <a class="soon" href="LINK-TO-YOUR-POST">Read essay →</a>
+         To add a card: copy a whole <article> block and paste it below. -->
+    <div class="posts">
+      <article class="post reveal">
+        <div class="meta"><span>Essay</span><span>AI &amp; Society</span></div>
+        <h3>On reliable AI, and who it is reliable for</h3>
+        <p>Notes from studying AI through a societal lens.</p>
+        <span class="soon">Coming soon</span>
+      </article>
+
+      <article class="post reveal">
+        <div class="meta"><span>Notes</span><span>Community</span></div>
+        <h3>What a pub quiz taught me about belonging</h3>
+        <p>Lessons from building #WomenInSTEM.</p>
+        <span class="soon">Coming soon</span>
+      </article>
+
+      <article class="post reveal">
+        <div class="meta"><span>Story</span><span>Style</span></div>
+        <h3>Getting dressed as an act of authorship</h3>
+        <p>On clothes, identity and the stories we choose to tell.</p>
+        <span class="soon">Coming soon</span>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ===================== THE WRITER — SECTION END ===================== -->
+
+
+<!-- ===================== 4. THE INDIVIDUAL — SECTION START ===================== -->
+<section id="individual" class="individual">
+  <div class="wrap split reverse">
+
+    <div class="body-copy reveal">
+      <div class="eyebrow">04 — The Individual</div>
+      <h2>Between code, camera <em>&amp; closet.</em></h2>
+      <!-- EDIT HERE: your personal story — make it yours! -->
+      <p class="lead" style="margin-top:28px">Munich, Stuttgart, Toronto — every city has added a layer.</p>
+      <p style="margin-top:20px">I have never believed I had to choose between technology and art. I study how artificial intelligence shapes society, I build communities for women in STEM, and I make images. To me they are the same practice: paying close attention to people, and helping them be seen the way they want to be seen.</p>
+      <p>Style is part of that. Clothes are the first story we tell about ourselves before we say a word — and I love helping people tell theirs with more confidence and more joy.</p>
+
+      <!-- EDIT HERE: your offerings. Copy an <div class="offer-item">...</div> to add one. -->
+      <div class="offer">
+        <div class="offer-item">
+          <span class="n">i.</span>
+          <div>
+            <h3>Fashion Counseling &amp; Personal Styling</h3>
+            <p class="muted">Wardrobe edits, outfit building and style direction that feels personal — for everyday life, events or a fresh start.</p>
+          </div>
+        </div>
+        <div class="offer-item">
+          <span class="n">ii.</span>
+          <div>
+            <h3>Creative Collaborations</h3>
+            <p class="muted">Editorial shoots, styling, visual concepts and projects at the intersection of design, tech and community.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="photo reveal">
+      <!-- EDIT HERE: About Me portrait -->
+      <img src="images/about-portrait-blue-sky.jpg" alt="Anietta Weckauff with arms raised against a blue sky, holding a lollipop">
+      <figcaption>Anietta Weckauff</figcaption>
+    </figure>
+
+  </div>
+
+  <!-- CONTACT / INQUIRIES -->
+  <div class="wrap">
+    <div class="contact reveal" id="contact">
+      <div class="eyebrow">Inquiries</div>
+      <h2>Book a styling session or <em>start a collaboration.</em></h2>
+      <!-- EDIT HERE: your email address — change it in BOTH places on the next line (after mailto: and between > <) -->
+      <a class="mail" href="mailto:anietta.weckauff@web.de">anietta.weckauff@web.de</a>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/anietta-weckauff/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/nina2811aw/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.women-in-stem.de" target="_blank" rel="noopener">#WomenInSTEM</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================== THE INDIVIDUAL — SECTION END ===================== -->
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Anietta Weckauff</span>
+    <nav>
+      <!-- EDIT HERE: footer email (same as above) -->
+      <a href="mailto:anietta.weckauff@web.de">Email</a><span>|</span>
+      <a href="https://www.linkedin.com/in/anietta-weckauff/" target="_blank" rel="noopener">LinkedIn</a><span>|</span>
+      <a href="https://www.instagram.com/nina2811aw/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+
+<!-- ===================== LIGHTBOX (no need to edit) ===================== -->
+<div class="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" aria-label="Close">Close ✕</button>
+  <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="lb-btn lb-next" aria-label="Next">›</button>
+  <div class="lb-cap"></div>
+</div>
+
+
+<!-- ===================== SCRIPTS (no need to edit) ===================== -->
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Header turns solid after the hero
+  var header = document.querySelector('.site-header');
+  var hero = document.querySelector('.hero');
+  function onScroll(){ header.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Mobile menu
+  var btn = document.querySelector('.menu-btn');
+  btn.addEventListener('click', function(){
+    var open = document.body.classList.toggle('menu-open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){ document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded', false); });
+  });
+
+  // Fade-in on scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Lightbox: any gallery or artist image opens it
+  var items = Array.prototype.slice.call(document.querySelectorAll('.gallery figure, .feature-img'));
+  var lb = document.querySelector('.lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap'), idx = 0;
+  function show(i){
+    idx = (i + items.length) % items.length;
+    var img = items[idx].querySelector('img'), cap = items[idx].querySelector('figcaption');
+    lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = cap ? cap.textContent : '';
+  }
+  function open(i){ show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  items.forEach(function(f,i){ f.addEventListener('click', function(){ open(i); }); });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
+  lb.querySelector('.lb-next').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') show(idx-1);
+    if(e.key==='ArrowRight') show(idx+1);
+  });
+})();
+</script>
+</body>
+</html>
